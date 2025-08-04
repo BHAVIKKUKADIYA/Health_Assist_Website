@@ -7,7 +7,7 @@
     <h1 class="display-5 fw-bold" style="color: #d63384;">Contact Us</h1>
     <p class="lead">We'd love to hear from you! Please fill out the form and we’ll get back to you shortly.</p>
   </div>
-</section>x
+</section>
 
 <!-- Contact Form -->
 <section class="py-5">

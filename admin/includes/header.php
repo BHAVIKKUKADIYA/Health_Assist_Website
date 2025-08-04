@@ -1,37 +1,75 @@
 <?php
-if (session_status() == PHP_SESSION_NONE) session_start();
-include("db.php");
-
-// Optional: protect admin-only pages
-if (!isset($_SESSION['admin_logged_in'])) {
-    header("Location: ../login.php");
-    exit();
-}
+$currentPage = basename($_SERVER['PHP_SELF']); // e.g., 'users.php'
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Admin Dashboard - Health Assistance</title>
+    <title>Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body style="background-color: #fdeaff;">
+    <style>
+        .bg-pink { background-color: #c2185b !important; }
+        .text-pink { color: #c2185b !important; }
+        .btn-pink { background-color: #c2185b; color: white; }
+        .btn-pink:hover { background-color: #a3154a; }
 
-<nav class="navbar navbar-light bg-light px-4 d-flex justify-content-between">
-    <div class="d-flex align-items-center">
-        <span class="navbar-brand mb-0 h1">Health Assistance Admin</span>
-        <ul class="nav ms-3">
-            <li class="nav-item"><a class="nav-link" href="dashboard.php">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" href="appointments.php">Appointments</a></li>
-            <li class="nav-item"><a class="nav-link" href="users.php">Users</a></li>
-            <li class="nav-item"><a class="nav-link" href="feedback.php">Feedback</a></li>
-        </ul>
-    </div>
-    <div>
-        <span class="me-3">Hi, <?= htmlspecialchars($_SESSION['admin_username'] ?? 'admin') ?></span>
-        <a href="logout.php" class="btn btn-outline-danger btn-sm">Logout</a>
+        .navbar-custom {
+            background-color: #ffe6f0 !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            z-index: 1030; /* Ensure it stays above other content */
+        }
+        .navbar-custom .navbar-brand {
+            color: #c2185b !important;
+            font-weight: 600;
+        }
+        .navbar-custom .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #c2185b !important;
+        }
+        .navbar-custom .nav-link.active {
+            color: #c2185b !important;
+            font-weight: bold;
+            font-size: 1.06em;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+    </style>
+</head>
+<body>
+
+<!-- ✅ Sticky navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top px-5">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard.php">Admin Panel</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link <?= ($currentPage === 'dashboard.php') ? 'active' : '' ?>" href="dashboard.php">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($currentPage === 'appointments.php') ? 'active' : '' ?>" href="appointments.php">Appointments</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($currentPage === 'users.php') ? 'active' : '' ?>" href="users.php">Users</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= ($currentPage === 'feedback.php') ? 'active' : '' ?>" href="feedback.php">Feedback</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="http://localhost/webProject/health_assistant/">Logout</a>
+
+                </li>
+            </ul>
+        </div>
     </div>
 </nav>
 
-<div class="container mt-5">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

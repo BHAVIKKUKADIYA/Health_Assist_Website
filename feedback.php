@@ -1,43 +1,60 @@
 <?php
 session_start();
+include("includes/header.php");
+include("includes/db.php");
 
-// Process form submission
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Database connection
-    require_once 'database/config.php';
-    
-    // Get and sanitize form data
-    $feedback = trim($_POST['feedback']);
-    $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : NULL;
-    $submission_date = date('Y-m-d H:i:s');
-    
-    // Insert feedback into database
-    try {
-        $sql = "INSERT INTO feedback (user_id, message, submission_date) VALUES (?, ?, ?)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$user_id, $feedback, $submission_date]);
-        
-        // Set success message in session
-        $_SESSION['feedback_success'] = true;
-        
-        // Redirect to prevent form resubmission on refresh
-        header("Location: " . $_SERVER['PHP_SELF']);
-        exit();
-    } catch (PDOException $e) {
-        $error_message = "Error: " . $e->getMessage();
-    }
+// 🔐 Require login like appointment.php
+if (!isset($_SESSION['user_id'])) {
+    echo "<script>alert('Please log in or register to submit feedback.'); window.location.href='login.php';</script>";
+    exit;
 }
 
-// Include header after processing form to avoid "headers already sent" error
-include_once 'includes/header.php';
+$user_id = $_SESSION['user_id'];
+
+// 📨 Handle form submission
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $feedback = trim($_POST['feedback']);
+    $submission_date = date('Y-m-d H:i:s');
+
+    if (!empty($feedback)) {
+        // 🔍 Get user's name and email from users table
+        $stmt = $conn->prepare("SELECT username, email FROM users WHERE id = ?");
+        $stmt->bind_param("i", $user_id);
+        $stmt->execute();
+        $userResult = $stmt->get_result();
+
+        if ($userResult->num_rows === 1) {
+            $user = $userResult->fetch_assoc();
+            $username = $user['username'];
+            $email = $user['email'];
+
+            // 💾 Insert feedback with user_id, username, email
+            $sql = "INSERT INTO feedback (user_id, username, email, message, submission_date) VALUES (?, ?, ?, ?, ?)";
+            $stmt = $conn->prepare($sql);
+            $stmt->bind_param("issss", $user_id, $username, $email, $feedback, $submission_date);
+
+            if ($stmt->execute()) {
+                $_SESSION['feedback_success'] = true;
+                header("Location: feedback.php");
+                exit();
+            } else {
+                $error_message = "Error submitting feedback. Please try again.";
+            }
+        } else {
+            $error_message = "User not found.";
+        }
+    } else {
+        $error_message = "Feedback cannot be empty.";
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Feedback / Health Question</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
@@ -91,27 +108,21 @@ include_once 'includes/header.php';
 <body>
   <div class="container feedback-container">
     <h4 class="section-title">Feedback / Health Question</h4>
-    
-    <?php 
-    // Display success message if set in session
-    if (isset($_SESSION['feedback_success']) && $_SESSION['feedback_success']): 
-    ?>
+
+    <?php if (isset($_SESSION['feedback_success'])): ?>
       <div class="alert alert-success success-animation">
         Thank you for your feedback! We appreciate your input.
       </div>
-      <?php 
-      // Unset session variable to prevent message showing on refresh
-      unset($_SESSION['feedback_success']); 
-      ?>
+      <?php unset($_SESSION['feedback_success']); ?>
     <?php endif; ?>
-    
+
     <?php if (isset($error_message)): ?>
       <div class="alert alert-danger"><?php echo $error_message; ?></div>
     <?php endif; ?>
-    
-    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+
+    <form method="post" action="feedback.php">
       <div class="mb-3">
-        <label for="feedback" class="form-label">Share your feedback or ask a legal question</label>
+        <label for="feedback" class="form-label">Share your feedback or ask a Health question</label>
         <textarea class="form-control" id="feedback" name="feedback" rows="5" placeholder="Write your message here..." required></textarea>
       </div>
       <div class="text-center">
@@ -119,8 +130,9 @@ include_once 'includes/header.php';
       </div>
     </form>
   </div>
-  
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-<?php include_once 'includes/footer.php'; ?>
+
+<?php include("includes/footer.php"); ?>

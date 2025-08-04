@@ -74,7 +74,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <label>Password:</label>
         <input type="password" name="password" class="form-control" required />
       </div>
-      <button type="submit" class="btn btn-primary w-100">Signup</button>
+      <!-- <button type="submit" class="btn btn-primary w-100">Signup</button> -->
+      <button type="submit" class="btn btn-success w-100">Signup</button>
+
     </form>
   </div>
 </body>

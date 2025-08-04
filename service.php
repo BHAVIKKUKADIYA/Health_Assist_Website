@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Our Services</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Mobile scaling -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
@@ -18,16 +19,11 @@
         }
         .service-img {
             border-radius: 10px;
-        }
-
-        /* Responsive image handling */
-        .service-img {
             width: 100%;
             max-width: 300px;
             max-height: 200px;
             object-fit: cover;
         }
-
         .service-text h2 {
             color: #c2185b;
             font-weight: bold;
@@ -38,9 +34,35 @@
         }
 
         @media (max-width: 768px) {
+            .service-section .row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .service-section .col-md-6 {
+                order: unset;
+            }
+            #bot-service .service-text,
+            #health-checkup .service-text {
+                order: 2;
+            }
+            #bot-service .text-center,
+            #health-checkup .text-center {
+                order: 1;
+            }
+            #service-24x7 .service-text {
+                order: 2;
+            }
+            #service-24x7 .text-center {
+                order: 1;
+            }
+            .service-text {
+                margin-top: 20px;
+                padding: 0 15px;
+            }
             .service-img {
-                max-width: 100%;
+                max-width: 90%;
                 height: auto;
+                margin: 0 auto 20px;
             }
         }
     </style>
@@ -64,7 +86,7 @@
             </p>
         </div>
         <div class="col-md-6 text-center">
-            <img src="https://tse1.mm.bing.net/th/id/OIP.WM8q11KHkwVt1ZBDxG5kdgHaEo?pid=Api&P=0&h=180" class="service-img img-fluid" alt="Bot Service">
+            <img src="images/img-1_service.jpeg" class="service-img img-fluid" alt="Bot Service">
         </div>
     </div>
 </div>
@@ -73,7 +95,7 @@
 <div class="container service-section" id="service-24x7">
     <div class="row align-items-center">
         <div class="col-md-6 text-center">
-            <img src="https://tse4.mm.bing.net/th/id/OIP.cZRlb7e4jYTnhkl37nTszwHaHa?pid=Api&P=0&h=180" class="service-img img-fluid" alt="24x7 Service">
+            <img src="images/img-2_service.jpeg" class="service-img img-fluid" alt="24x7 Service">
         </div>
         <div class="col-md-6 service-text">
             <h2>24×7 Service</h2>
@@ -98,7 +120,7 @@
             </p>
         </div>
         <div class="col-md-6 text-center">
-            <img src="https://tse3.mm.bing.net/th/id/OIP.0KdIlZ8iVKydGIE5Ngp9VQHaNK?pid=Api&P=0&h=180" class="service-img img-fluid" alt="Health Checkup">
+            <img src="images/img-3_service.jpeg" class="service-img img-fluid" alt="Health Checkup">
         </div>
     </div>
 </div>

@@ -15,32 +15,30 @@ include 'includes/header.php';
 <!-- Services -->
 <section class="services custom-card-style">
   <div class="card">
-    <img src="https://tse1.mm.bing.net/th/id/OIP.WM8q11KHkwVt1ZBDxG5kdgHaEo?pid=Api&P=0&h=180" alt="">
+    <img src="images/img-1_service.jpeg" alt="">
     <div class="card-content">
       <h2>Bot . . . Service</h2>
-      <p>Comprehensive health checkup packages with expert consultation and follow-up.</p>
+      <p>AI-powered health assistant for instant symptom analysis, appointment booking, and smart recommendations.</p>
       <a href="#">Find out more <span class="material-symbols-outlined">arrow_right_alt</span></a>
     </div>
   </div>
   <div class="card">
-    <img src="https://tse4.mm.bing.net/th/id/OIP.cZRlb7e4jYTnhkl37nTszwHaHa?pid=Api&P=0&h=180" alt="">
+    <img src="images/img-2_service.jpeg" alt="">
     <div class="card-content">
       <h2>24*7 Service</h2>
-      <p>Comprehensive health checkup packages with expert consultation and follow-up.</p>
+      <p>Round-the-clock access to medical support, emergency guidance, and live chat with healthcare professionals.</p>
       <a href="#">Find out more <span class="material-symbols-outlined">arrow_right_alt</span></a>
     </div>
   </div>
   <div class="card">
-    <img src="https://tse3.mm.bing.net/th/id/OIP.0KdIlZ8iVKydGIE5Ngp9VQHaNK?pid=Api&P=0&h=180" alt="">
+    <img src="images/img-3_service.jpeg" alt="">
     <div class="card-content">
       <h2>Health Checkup</h2>
-      <p>Comprehensive health checkup packages with expert consultation and follow-up.</p>
+      <p>Tailored diagnostic packages including lab tests, vitals monitoring, and expert follow-up consultations.</p>
       <a href="#">Find out more <span class="material-symbols-outlined">arrow_right_alt</span></a>
     </div>
   </div>
 </section>
-
-
 
 
 <!-- Features -->
@@ -52,30 +50,37 @@ include 'includes/header.php';
       <div class="col-md-4">
         <div class="card p-4">
           <h5 class="card-title text-primary">Appointment Booking</h5>
-          <p class="card-text">Book consultations with verified doctors anytime, anywhere.</p>
+          <p class="card-text">Schedule appointments with certified doctors at your convenience, from any device.</p>
         </div>
       </div>
       <div class="col-md-4">
         <div class="card p-4">
-          <h5 class="card-title text-primary">Symptom Checker</h5>
-          <p class="card-text">Get quick insights based on symptoms before you visit a doctor.</p>
+          <h5 class="card-title text-primary">Contact Us</h5>
+          <p class="card-text">Reach out for support, inquiries, or personalized health guidance anytime.</p>
         </div>
       </div>
       <div class="col-md-4">
         <div class="card p-4">
-          <h5 class="card-title text-primary">Daily Health Tips</h5>
-          <p class="card-text">Stay updated with tips on fitness, diet, and mental well-being.</p>
+          <h5 class="card-title text-primary">Your Feedback</h5>
+          <p class="card-text">Share your experience to help us improve and deliver better care for all users.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+
 <!-- Call to Action -->
 <section class="text-center py-5" style="background-color: var(--soft-pink);">
   <div class="container">
     <h3 class="mb-3">Start Your Health Journey Today</h3>
     <a href="signup.php" class="btn btn-custom btn-lg">Create Your Free Account</a>
+  </div>
+</section>
+<section class="text-center py-5" style="background-color: var(--soft-pink);">
+  <div class="container">
+    <h3 class="mb-3">Give your Valuable Feedback</h3>
+    <a href="feedback.php" class="btn btn-custom btn-lg">Feedback US</a>
   </div>
 </section>
 
